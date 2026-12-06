@@ -8,6 +8,9 @@ import quickui
 T.Menu {
     property bool animationEnabled: true
     property int iconSource: 0
+    property color backgroundColor: QuiColor.Background
+    property color itemNormalColor: backgroundColor
+    property color itemHoverColor: QuiColor.Hovered
     id: control
     contentWidth: {
         let widest = 0
@@ -22,7 +25,10 @@ T.Menu {
     margins: 0
     overlap: 1
     spacing: 0
-    delegate: QuiMenuItem {}
+    delegate: QuiMenuItem {
+        normalColor: control.itemNormalColor
+        hoverColor: control.itemHoverColor
+    }
     enter: Transition {
         NumberAnimation {
             property: "opacity"
@@ -55,7 +61,7 @@ T.Menu {
     background: Rectangle {
         implicitWidth: 150
         implicitHeight: 40
-        color: QuiColor.Background
+        color: control.backgroundColor
         // border.color: "black"
         // border.width: 1
         radius: 5

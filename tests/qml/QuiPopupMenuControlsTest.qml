@@ -146,5 +146,31 @@ Item {
             compare(editTextChangedCount, 1)
             compare(latestText, "Changed")
         }
+
+        function test_menuAndItemColorOverrides() {
+            const menu = createTemporaryObject(menuComponent, root)
+            verify(menu !== null)
+
+            compare(menu.backgroundColor, QuiColor.Background)
+            compare(menu.itemNormalColor, QuiColor.Background)
+            compare(menu.itemHoverColor, QuiColor.Hovered)
+            compare(menu.itemAt(0).normalColor, QuiColor.Background)
+            compare(menu.itemAt(0).hoverColor, QuiColor.Hovered)
+
+            menu.backgroundColor = "#112233"
+            menu.itemHoverColor = "#445566"
+            compare(menu.itemNormalColor, Qt.color("#112233"))
+            compare(menu.itemAt(0).normalColor, Qt.color("#112233"))
+            compare(menu.itemAt(0).hoverColor, Qt.color("#445566"))
+
+            const standalone = createTemporaryObject(menuItemComponent, root)
+            verify(standalone !== null)
+            compare(standalone.normalColor, QuiColor.Background)
+            compare(standalone.hoverColor, QuiColor.Hovered)
+            standalone.normalColor = "#778899"
+            standalone.hoverColor = "#AABBCC"
+            compare(standalone.normalColor, Qt.color("#778899"))
+            compare(standalone.hoverColor, Qt.color("#AABBCC"))
+        }
     }
 }

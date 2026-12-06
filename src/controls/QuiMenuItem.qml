@@ -13,6 +13,8 @@ T.MenuItem {
     property int iconSize: 16
     property color disabledColor: "#6E6E6E"
     property color textColor: QuiColor.FontPrimary
+    property color normalColor: menu && menu.itemNormalColor !== undefined ? menu.itemNormalColor : QuiColor.Background
+    property color hoverColor: menu && menu.itemHoverColor !== undefined ? menu.itemHoverColor : QuiColor.Hovered
     id: control
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             implicitContentWidth + leftPadding + rightPadding)
@@ -89,7 +91,7 @@ T.MenuItem {
             anchors.fill: parent
             anchors.margins: 3
             radius: 4
-            color: control.highlighted ? QuiColor.Hovered : QuiColor.Background
+            color: control.highlighted ? control.hoverColor : control.normalColor
         }
     }
 }
